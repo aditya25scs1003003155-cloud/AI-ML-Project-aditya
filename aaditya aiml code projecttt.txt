@@ -1,0 +1,33 @@
+import numpy as np
+import pandas as pd
+
+# Step 1: Simulate satellite image data as random numeric features (instead of actual images)
+def generate_image_features(num_samples, feature_size=100):
+    # Generate random numeric vectors to simulate extracted image features
+    return np.random.rand(num_samples, feature_size)
+
+# Step 2: Simulate environmental data
+def generate_environmental_data(num_samples):
+    temperature = np.random.uniform(15, 35, num_samples)
+    rainfall = np.random.uniform(0, 200, num_samples)
+    soil_quality = np.random.uniform(0, 1, num_samples)
+    return pd.DataFrame({
+        'temperature': temperature,
+        'rainfall': rainfall,
+        'soil_quality': soil_quality
+    })
+
+# Step 3: Generate labels for supervised learning
+def generate_labels(num_samples):
+    # Labels: 0=Legal Expansion, 1=Illegal Deforestation, 2=High-risk Zone, 3=Protected Habitat
+    return np.random.choice([0, 1, 2, 3], size=num_samples)
+
+# Example usage:
+num_samples = 20
+image_features = generate_image_features(num_samples)
+environmental_data = generate_environmental_data(num_samples)
+labels = generate_labels(num_samples)
+
+print("Image Features shape:", image_features.shape)
+print("Environmental Data head:\n", environmental_data.head())
+print("Labels:", labels)
